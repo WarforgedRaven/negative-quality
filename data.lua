@@ -4,7 +4,7 @@ local new_qualities = {
 		type = "quality",
 		name = "budget",
 		level = 0.75,
-        default_multiplier = 0.75,
+		default_multiplier = 0.75,
 		order = "d",
 		color = { [1] = 255, [2] = 0, [3] = 0 },
 		next = "normal",
@@ -17,7 +17,7 @@ local new_qualities = {
 		type = "quality",
 		name = "cheap",
 		level = 0.5,
-        default_multiplier = 0.5,
+		default_multiplier = 0.5,
 		order = "c",
 		color = { [1] = 255, [2] = 0, [3] = 0 },
 		next = "budget",
@@ -30,7 +30,7 @@ local new_qualities = {
 		type = "quality",
 		name = "knockoff",
 		level = 0.25,
-        default_multiplier = 0.25,
+		default_multiplier = 0.25,
 		order = "b",
 		color = { [1] = 255, [2] = 0, [3] = 0 },
 		next = "cheap",
@@ -43,7 +43,7 @@ local new_qualities = {
 		type = "quality",
 		name = "trash",
 		level = 0.11,
-        default_multiplier = 0.11,
+		default_multiplier = 0.11,
 		order = "a",
 		color = { [1] = 255, [2] = 0, [3] = 0 },
 		next = "knockoff",
@@ -121,7 +121,7 @@ for _, q in pairs(qualities_names) do
 	table.insert(qualities, data.raw["quality"][q])
 end
 
-for i, q in ipairs(qualities) do
+for i, q in pairs(qualities) do
 	if q.name ~= "quality-unknown" and q.name ~= "trash" then
 		q.previous_probability = (qualities[i - 1].next_probability or 0)
 		q.previous_chain_probability = (qualities[i - 1].chain_probability or 0)
